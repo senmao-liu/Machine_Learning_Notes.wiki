@@ -26,4 +26,6 @@ It's easy to find that if we change the coding system (i.e., change class 1 to 0
 
 # B. Multiclass case
 ## 1. ovr
-Ovr has $K$ separated trainings, if we use enlarged parameter coding and combine $K$ trainings together, this becomes a statement classification problem (classify statement as true or false, one observation belongs to class $i$, then this observation belongs to $j$ is false ($j \ne i$)) with full dummy coding variables (statement is that the class should have a way of affecting the original features, the maximum influence is full dummy coding, i.e., one class, one separated variable).
+Ovr has $K$ separated trainings, if we use enlarged parameter coding and combine $K$ trainings together, this becomes a statement classification problem (classify statement as true or false, one observation belongs to class $i$, then this observation belongs to $j$ is false ($j \ne i$)) with full dummy coding variables (statement implies that the class should have a way of affecting the original features, the maximum influence way is full dummy coding, i.e., one class, one separated variable).
+
+A weaker version (comparing with full dummy coding) is a comprehensive way of interaction (interaction between original features and class). For example, if category = C and class = i, then 1, else 0.
