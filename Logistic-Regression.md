@@ -15,5 +15,9 @@
 6. Then maximize the likelihood, and we get estimation of $K$ $\beta$'s, then we have $K$ probabilities for one observation. They are nor necessarily summed to one, therefore we need normalization. For constraint case, they are summed to one.
 7. Therefore the difference is to do normalization afterwards, or by definition.
 
+## 3. Binary logistic regression using one-versus-rest (ovr)
+It's easy to find that if we change the coding system (i.e., change class 1 to 0, and 0 to 1, respectively), we get same likelihood, therefore same result. Therefore if we use ovr, the two seperate training yield same result, therefore this is equivalent to binary logistic regression.
+
 -----
 * The Binary Multinomial Regression with constraint is equivalent to binary logistic regression, but the without constraint case is not equivalent. Experiments show that they give different probabilities.
+-----
