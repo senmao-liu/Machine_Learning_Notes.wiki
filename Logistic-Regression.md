@@ -12,7 +12,8 @@
 3. link function: $logit(p) = log(p/(1-p))$, inverse logit: $expit(x)=e^x/(1+e^x)$.
 4. We assume $logit(p_j^{(i)})=X_i\beta_j$. Therefore we have $K$ pairs of $\beta$ parameters. For constraint case, we have $K-1$ pairs.
 5. Full log-likelihood: $\sum_{i}[\sum_{j}I(Y_{i}=j)log(p_j)]$
-6. Then maximize the likelihood, and we get estimation of $K$ $beta$'s, then we have $K$ probabilities for one observation. They are nor necessarily summed to one, therefore we need normalization. For constraint case, they are summed to one.
+6. Then maximize the likelihood, and we get estimation of $K$ $\beta$'s, then we have $K$ probabilities for one observation. They are nor necessarily summed to one, therefore we need normalization. For constraint case, they are summed to one.
 7. Therefore the difference is to do normalization afterwards, or by definition.
 
+-----
 * The Binary Multinomial Regression with constraint is equivalent to binary logistic regression, but the without constraint case is not equivalent. Experiments show that they give different probabilities.
