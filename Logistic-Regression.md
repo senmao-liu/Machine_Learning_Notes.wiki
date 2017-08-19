@@ -1,3 +1,5 @@
+# A. Binary case
+
 ## 1. Binary Logistic Regression
 1. Bernoulli distribution: $Prob(X=1)=p$, $Prob(X=0)=1-p$.
 2. Likelihood: $Y \in \{0, 1\}$, $p^Y(1-p)^{(1-Y)}$, Log-likelihood: $Ylog(p)+(1-Y)log(1-p)$
@@ -21,3 +23,5 @@ It's easy to find that if we change the coding system (i.e., change class 1 to 0
 -----
 * The Binary Multinomial Regression with constraint is equivalent to binary logistic regression, but the without constraint case is not equivalent. Experiments show that they give different probabilities.
 -----
+
+# B. Multiclass case
