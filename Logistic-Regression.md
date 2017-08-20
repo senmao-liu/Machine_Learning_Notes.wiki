@@ -32,13 +32,14 @@ Ovr has $K$ separated trainings, if we use enlarged parameter coding and combine
 A weaker version (comparing with full dummy coding) is a comprehensive way of interaction (interaction between original features and class). For example, if category = C and class = $i$, then 1, else 0.
 
 See below as a coding example:
+
 |X1 |X2 |X3 |Y  |
 |---|---|---|---|
 |1  |4  |7  |1  |
 |2  |5  |8  |2  |
 |3  |6  |9  |3  |
 
-|X1 |   |   |X2 |   |   |X3 |   |   |Y  |
+|X1 |   |X2 |   |   |X3 |   |   |Y  |
 |---|---|---|---|---|---|---|---|---|---|
 |1  |0  |0  |4  |0  |0  |7  |0  |0  |1  |
 |0  |1  |0  |0  |4  |0  |0  |7  |0  |0  |
