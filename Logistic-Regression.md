@@ -50,3 +50,6 @@ See below as a coding example:
 |3 |0 |0 |6 |0 |0 |9 |0 |0 |0 |
 |0 |3 |0 |0 |6 |0 |0 |9 |0 |0 |
 |0 |0 |3 |0 |0 |6 |0 |0 |9 |1 |
+
+(That's why we got lower accuracy for the project in Text MLU session. This kind of feature generation loses some information, therefore it is worse than ovr)
+
