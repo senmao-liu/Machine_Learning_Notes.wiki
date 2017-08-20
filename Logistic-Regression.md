@@ -54,4 +54,4 @@ See below as a coding example:
 (That's why we got lower accuracy for the project in Text MLU session. This kind of feature generation loses some information, therefore it is worse than ovr)
 
 ## 2. ovr vs multinomial
-Ovr has $N \rimes K$ terms in the likelihood, while Multinomial only has $N$ terms.
+Ovr has $N \times K$ terms in the likelihood, while Multinomial only has $N$ terms.
