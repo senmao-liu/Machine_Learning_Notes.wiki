@@ -12,4 +12,4 @@
 4. Decision tree drops the linear assumption, which is a big relaxation. Decision tree takes a rule-based sequential assumption. (Linear/additivity and sequentiality are two ways to analyze a complex system marginally.)
 5. As a great improvement, RF introduce the great idea of bagging (or bootstrap).
 6. Q: what is the marginal contribution of bagging in RF? How about we use bagging in Naive Bayes, Logistic regression, and SVM?
-7. About kernel: do we have kernel logistic regression?
+7. About kernel: do we have kernel logistic regression? (see https://stats.stackexchange.com/questions/43996/kernel-logistic-regression-vs-svm and the paper (2003, Trevor Hastie) SVM, Kernel Logistic Regression and Boosting in learning folder)
