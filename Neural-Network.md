@@ -1,0 +1,1 @@
+1. Linear combination的话，weight就像是linear regression里面的系数啊，这当然是model的全部，所以要用Stochastic gradient descent去training。
