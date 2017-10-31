@@ -1,1 +1,3 @@
 1. Linear combination的话，weight就像是linear regression里面的系数啊，这当然是model的全部，所以要用Stochastic gradient descent去training。
+2. There is always a strong gradient whenever the model has wrong answer.
+3. Log-likelihood and likelihood are not equivalent in terms of practical calculation (gradient based algorithm), since taking logarithm changes the magnitude of derivatives. (Task: check that for logistic regression, taking log is better than original likelihood, in terms of strong gradient when the parameter is wrong. Explanation: $p^{Y}(1-p)^{1-Y}$ does not change much for a change in $p$, but $Ylog(p)+(1-Y)log(1-p)$ changes much, since $log(p)$ is sensitive when $p$ is close to 0, and $log(1-p)$ is sensitive when $p$ is close to 1)
