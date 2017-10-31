@@ -9,3 +9,4 @@ $$Sigmoid = \frac{exp(x)}{exp(0)+exp(x)}=f(x, 0)$$
 $$Softplus = log(1+exp(x))$$
 1. The derivative of softplus function is the sigmoid function. Also, if you take logarithm, and substitute by $-x$ for sigmoid function, you get softplus function as well.
 1. Bernoulli vs Multinoulli
+1. The intuition we can gain from this approximation (log os softmax) is that the negative log-likelihood cost function always strongly penalizes the most active incorrect prediction.
