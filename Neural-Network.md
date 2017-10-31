@@ -8,3 +8,4 @@ $$Softmax = \frac{exp(a_i)}{exp(a_1)+...+exp(a_n)}=f(a_1, ..., a_n)$$
 $$Sigmoid = \frac{exp(x)}{exp(0)+exp(x)}=f(x, 0)$$
 $$Softplus = log(1+exp(x))$$
 1. The derivative of softplus function is the sigmoid function. Also, if you take logarithm, and substitute by $-x$ for sigmoid function, you get softplus function as well.
+1. Bernoulli vs Multinoulli
