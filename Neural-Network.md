@@ -1,3 +1,4 @@
 1. Mean squared error, mean absolute error, log-likelihood (cross entropy)
 1. There is always a strong gradient whenever the model has wrong answer.
 1. Log-likelihood and likelihood are not equivalent in terms of practical calculation (gradient based algorithm), since taking logarithm changes the magnitude of derivatives. (Task: check that for logistic regression, taking log is better than original likelihood, in terms of strong gradient when the parameter is wrong. Explanation: $p^{Y}(1-p)^{1-Y}$ does not change much for a change in $p$, but $Ylog(p)+(1-Y)log(1-p)$ changes much, since $log(p)$ is sensitive when $p$ is close to 0, and $log(1-p)$ is sensitive when $p$ is close to 1)
+1. Softmax, sigmoid, softplus (should be called soft-positive)
