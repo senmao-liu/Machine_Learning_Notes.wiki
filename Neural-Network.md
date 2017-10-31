@@ -4,5 +4,7 @@
 1. Maximum likelihood is almost always the preferred approach to training sigmoid output units. (page 183)
 1. $p=0.1$ and $p=0.01$ are quite different actually, if a model does not show each respect on this difference, we should add transformation. Equal respect on log-odds ratio is reasonable.
 1. Softmax, sigmoid, softplus (should be called soft-positive)
-$$\frac{exp(a_i)}{exp(a_1)+...+exp(a_n)}=f(a_1, ..., a_n), \frac{exp(x)}{exp(0)+exp(x)}=f(x, 0), log(1+exp(x))$$
+$$\frac{exp(a_i)}{exp(a_1)+...+exp(a_n)}=f(a_1, ..., a_n)$$
+$$\frac{exp(x)}{exp(0)+exp(x)}=f(x, 0)$$
+$$log(1+exp(x))$$
 1. The derivative of softplus function is the sigmoid function
