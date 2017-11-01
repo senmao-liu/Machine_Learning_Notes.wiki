@@ -12,3 +12,6 @@ $$Softplus = log(1+exp(x))$$
 1. Bernoulli vs Multinoulli
 1. The intuition we can gain from this approximation (log os softmax) is that the negative log-likelihood cost function always strongly penalizes the most active incorrect prediction.
 1. For softmax, sigmoid, and softplus, we would better take logarithm.
+
+1. L2 regularization on whole parameter set (added to objective function)
+1. L1 regularization on whole parameter set (added to objective function) (this is sparse representation in neural network)
