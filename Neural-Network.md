@@ -15,3 +15,9 @@ $$Softplus = log(1+exp(x))$$
 
 1. L2 regularization on whole parameter set (added to objective function)
 1. L1 regularization on whole parameter set (added to objective function) (this is sparse representation in neural network)
+
+## Explanation on LSTM
+1. A typical RNN is that, we maintain (one-step back) history information, then given input in this layer, we combine these two informations and generate output. The back-propagation (i.e., supervision for this unit) is to generate a meaningful output. In other words, the information is only useful if it is useful in this step.
+1. This is not reasonable for text mining, for example "I live in Paris, I could not understand the tourist's speaking, since I only speak French." "Paris" is not important when we are trying to predict "understand" (i.e., here what verb is appropriate), but is important when we are trying to predict French.
+1. The LSTM is that, we do not take a single line (i.e., information pool maintaining and output generation). We could define a line called information pool ("Cell State" in actual), for every new step, we use input information at time $t$ to add and reduce information to the cell state, then use input and updated cell state to generate output, and pass the updated cell state to next step. This can explain how we structure the standard LSTM.
+1. You could add more connection if you want. For example, if you use input at time $t$ and output at time $t-1$ to add and reduce information to the cell state, that is exactly the standard LSTM.
