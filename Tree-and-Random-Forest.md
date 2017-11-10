@@ -8,6 +8,8 @@ Classification problem: use mode as label for splitted branches, error rate (if 
 Regression problem: use mean as prediction for splitted branches, sum of squared residuals
 
 * How to design candidate nodes?
+Categorical variable: (1) go through all different levels, one versus rest; (2) all possible bi-partition of levels.
+Numerical variable: (1) take discrete values and treat as ordinal; (3)
 
 Suggested hyper parameters for RF:
 1. Number of trees >= 100/200 (in R, 500 is suggested)
