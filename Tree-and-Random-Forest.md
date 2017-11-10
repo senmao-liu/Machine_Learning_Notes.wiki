@@ -1,3 +1,12 @@
+## 
+bagged decision trees, random forest, gradient boosted decision trees
+
+## 
+decision tree: use a split to reduce complexity, or increase purity
+definition of purity: prediction error based on this single step (conditional or not based on if the tree has preceding branches)
+Classification problem: use mode as label for splitted branches, error rate (if we use random lebel using distribution of data as classifcation label, the error rate is Gini impurity) in this sense, decision tree is totally a greedy algorithm, it is boosting (? at least equivalent in regression case)
+Regression problem: use mean as prediction for splitted branches, sum of squared residuals
+
 Decision tree or regression tree; Random forest; Boosted tree; ...
 
 Suggested hyper parameters for RF:
