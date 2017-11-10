@@ -7,7 +7,7 @@ definition of purity: prediction error based on this single step (conditional or
 Classification problem: use mode as label for splitted branches, error rate (if we use random lebel using distribution of data as classifcation label, the error rate is Gini impurity) in this sense, decision tree is totally a greedy algorithm, it is boosting (? at least equivalent in regression case)
 Regression problem: use mean as prediction for splitted branches, sum of squared residuals
 
-Decision tree or regression tree; Random forest; Boosted tree; ...
+* How to design candidate nodes?
 
 Suggested hyper parameters for RF:
 1. Number of trees >= 100/200 (in R, 500 is suggested)
