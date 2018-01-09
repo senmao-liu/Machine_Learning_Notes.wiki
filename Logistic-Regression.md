@@ -56,6 +56,4 @@ See below as a coding example:
 ## 2. ovr vs multinomial
 Ovr has $N \times K$ terms in the likelihood, while Multinomial only has $N$ terms.
 
-\[
-  a = b_c_d
-\]
+$$ a = b_c_d$$
