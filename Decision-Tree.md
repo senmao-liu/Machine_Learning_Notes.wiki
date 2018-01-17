@@ -4,7 +4,7 @@
 
 ## Description by key questions
 1. What is a cut?
-1*. For binary categorical variable, a cut is a partition of all observations by their values on this variable.
+ *. For binary categorical variable, a cut is a partition of all observations by their values on this variable.
 1*. For multi-level categorical variable, one-versus-rest, or all possible bi-partition (number very huge for even moderate level number)
 		• For numerical variable, a commonly used one is single shaped cut: x > c (a > x > b is more complicated). Then empirically there are m possible cuts based on this single numerical variable, where m is the number of distinct values in observations.
 		• (see below, it is simple to calculte optimal cut for a variable)
