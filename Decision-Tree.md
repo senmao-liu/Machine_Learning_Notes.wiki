@@ -13,7 +13,7 @@
     * **Prediction rule**: We compare the error metric for (1) terminating after this split and make prediction for this subset; (2) do not do the split, make a constant prediction on the whole subset. We compare the decrease of error for all possible cuts and find the optimal one.
     * For regression problem: the error metric is mean squared error, and the optimality criterion is decreasing of variance after splitting.
     * For classification: (1) if we do discrete prediction and use 1 as misclassification loss, 0 as correct classification loss, then the error metric is misclassification rate. (2) if we do probabilistic prediction, and use $l_2$ loss, then it is Gini-index. Gini-index is better than misclassification rate, since a small change in p_hat is still sensible.
-    * Deduction for Gini-index: subset has $n$ 1s and $m$ 0s. Prediction is $\hat{p}=n/(n+m)$. Total error is $n\times(\hat{p}-1)^2+m\times(\hat{p}-0)^2=(n+m)\hat{p}(1-\hat{p})$.
+    * Deduction for Gini-index: subset has $m$ 1s and $n-m$ 0s. Prediction is $\hat{p}=m/n$. Total error is $m\times(\hat{p}-1)^2+(n-m)\times(\hat{p}-0)^2=n\hat{p}(1-\hat{p})$.
 		• If we do not use prediction rule, but we simply want to decrease the total empirical entropy of the dataset: total empirical entropy: n*p*log(p) (each one we make a decision: p, then its entropy is p*log(p))
 	3. Note that if a cut has been used for current subset's super set, then it won't be used again, since all observations in this subset has same value for this cut, makes not a valid cut any more.
 	4. Then we recursively find optimal cut for each separated subsets.
