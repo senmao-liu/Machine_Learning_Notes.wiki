@@ -42,15 +42,17 @@ One another way is to use some loose condition (such as only requires node-size 
 1. CV criterion
 1. Other criterion are mainly empirical rule, such as 1-s.d., the goal is to avoid CV (very time consuming).
 
-## Random forest - double bootstrap (without replacement) approach
-1. We use double bootstrap approach to select a subset of features and a subset of observations (intuitively, select a subset matrix from original matrix). We do this B times, say, we have B bootstrap samples.
+## Random forest - standard bagging approach
+1. We use bootstrap approach to select a subset of observations. We do this B times, say, we have B bootstrap samples.
 1. We train a decision tree using each sub-matrix. Then we have B predictors.
-1. When we do prediction generally (i.e., combine all B predictors into one), we simply use average of these predictors (average value for regression, average probability for classification). This is also called bagg/bagging: boostrap aggregation.
+1. When we do prediction generally (i.e., combine all B predictors into one), we simply use average of these predictors (average value for regression, average probability for classification). This is also called bagging: bootstrap aggregation.
 
 > What's the benefit of using double bagging strategy? Why could we avoid overfit?
 For each point, there are a almost fixed proportion of predictors do not use this point. (depends on ratio of subsample size and whole sample size).
-Why do we also do bagging on variables? depends, actually we can also use single bagging approach to do random forest.
 
 ## Random forest - most popular approach
+Random forests differ in only one way from this one-way bagging: they use a modified tree learning algorithm that selects, at each candidate split in the learning process, a random subset of the features. This process is called feature bagging. The reason for doing this is the correlation of the trees in an ordinary bootstrap sample: if one or a few features are very strong predictors for the response variable (target output), these features will be selected in many of the B trees, causing them to become correlated.
+
+It seems that two-way bagging can also avoid this strong-feature correlation.
 
 ## Gradient boosted tree
