@@ -51,6 +51,6 @@ One another way is to use some loose condition (such as only requires node-size 
 For each point, there are a almost fixed proportion of predictors do not use this point. (depends on ratio of subsample size and whole sample size).
 Why do we also do bagging on variables? depends, actually we can also use single bagging approach to do random forest.
 
-## Random forest most popular approach
+## Random forest - most popular approach
 
 ## Gradient boosted tree
