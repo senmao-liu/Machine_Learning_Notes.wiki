@@ -1,0 +1,52 @@
+## General description
+1. Copy from `The Elements of Statistical Learning`: Tree-based methods partition the feature space (usually a high-dimensional space) into a set of hyper-rectangles, and then fit a simple model (like a constant) in each one.
+1. Each time we pick the optimal cut. The cut separates the training dataset into two parts, then we apply similar cut selection strategy on two separated subsets. We do this recursively until for any node (separated subset) the termination condition is satisfied and we have to stop growing the tree everywhere. Then we make prediction for each node using simple rule (a constant value, could be mean or mode).
+
+## Description by key questions
+1. What is a cut?
+1*. For binary categorical variable, a cut is a partition of all observations by their values on this variable.
+1*. For multi-level categorical variable, one-versus-rest, or all possible bi-partition (number very huge for even moderate level number)
+		• For numerical variable, a commonly used one is single shaped cut: x > c (a > x > b is more complicated). Then empirically there are m possible cuts based on this single numerical variable, where m is the number of distinct values in observations.
+		• (see below, it is simple to calculte optimal cut for a variable)
+		• Dummy code all variables as numerical, then use the way for numerical variable. (If we use one-hot dummy coding for categorical variable, then we are actually use one-versus-rest as partition strategy)
+	2. What is the metric for optimality of cuts?
+		• Prediction rule: Error rate/metric if we terminate after this split and make prediction for this subset (or whole set for root split)
+		• For regression: decrease of variance by splitting (same as general rule)
+		• For classification: if we do discrete prediction, then it is misclassification rate, if we do continuous prediction, and use l2 loss, then it is Gini index. Gini index is better than misclassification rate, since a small change in p_hat is still sensable.
+		• If we do not use prediction rule, but we simply want to decrease the total empirical entropy of the dataset: total empirical entropy: n*p*log(p) (each one we make a decision: p, then its entropy is p*log(p))
+	3. Note that if a cut has been used for current subset's super set, then it won't be used again, since all observations in this subset has same value for this cut, makes not a valid cut any more.
+	4. Then we recursively find optimal cut for each separated subsets.
+	5. We can also set some termination condition:
+		• (1) Purity: For classification problem: the whole class has been purified, or purified enough, i.e., proportion of one response is higher than c (say 90%). For regression problem, variance has been smaller than certain number.
+		• (2) Size: Node size has been samller than certain number.
+		• (3) Max-depth: if we have make enough depth for the tree, then simply stop.
+		• (4) Gain: decreasing of criterion is greater than a threshold
+		• We can also combine purity/gain and size to make a stepwise termination condition. Such as : if proportion >= 99%, then terminate; if prop >= 90% and n <= 100, then terminate; if prop >= 80% and n <= 50, then terminate. If n <= 20, then terminate.
+	6. Prediction:
+		• For classification problem, use proportion as predicted probability, use prob >= 0.5 as discretized prediction.
+		• For regression, use mean as prediction.
+Question: given a numerical variable, how to find the optimal cut? what is the complexity? nk? (n is number of observations, k is number of distinc values of this variable), first do sort (klog(k)), then formulation for variance: each time we move to next possible value, we only make constant operation. (add more details here)
+
+Categorical variable:
+	1. ordered categorical variable: similar split a numerical
+	2. pure categrical: rank via proportion of 1s for classification problem, or mean value for regression problem, then it has been proved that we can pretend it to be an ordinal variable. 
+Bias-variance tradeoff for decision tree
+The assumption behind inference of decision tree: observations with same behaviors on cut_1, cut_2, ..., cut_n will have same/similar response. More variables/cuts used, stronger assumption is made here. (A cut is helpful for making prediction is an assumption.)
+The smaller the tree is, the weaker assumption we made about the data. Therefore in order to avoid the overfitting, we can train different trees (with different complexity parameter, mainly are max_depth (smaller the model simpler), purity (lower the model simpler), variance (higher the model simpler), node size (larger the model simpler), then use training-testing to find an optimal one. Optimal threshold can be chosen in the same time: (model-1+threhold-1, model-1+threshold-2, ..., model1+threshold-n, model-2+threshold-1, ..., model-m+threshold-n).
+However due to the high-overlap among trees (they share same top nodes wherever they could share), a better way is to use a loose condition to grow a depth tree, then among all subtrees of this tree, we use CV to find the one with optimal out-of-sample accuracy.
+
+Pruning for tree
+One another way is to use some loose condition (such as node size >= 5), then prune a tree using some criterion. Pruning is to remove some splits of a tree. cost-complexity pruning 
+	1. CV criterion
+Other criterion are mainly empirical rule, such as 1-s.d., the goal is to avoid CV (very time consuming)
+Random forest - double bootstrap (without replacement) approach
+	1. We use double bootstrap approach to select a subset of features and a subset of observations (intuitively, select a subset matrix from original matrix). We do this B times, say, we have B bootstrap samples.
+	2. We train a decision tree using each sub-matrix. Then we have B predictors.
+	3. When we do prediction generally (i.e., combine all B predictors into one), we simply use average of these predictors (average value for regression, average probability for classification). This is also called bagg/bagging: boostrap aggregation.
+What's the benifit of using double bagging strategy? Why culd we avoid overfit?
+For each point, there are a almost fixed proportion of predictors do not use this point. (depends on ratio of subsample size and whole sample size).
+Why do we also do bagging on variables? depends, actually we can also use single bagging approach to do random forest.
+
+Random forest most popular approach
+
+Gradient boosted tree
