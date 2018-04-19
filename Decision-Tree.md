@@ -51,7 +51,7 @@ One another way is to use some loose condition (such as only requires node-size 
 For each point, there are a almost fixed proportion of predictors do not use this point. (depends on ratio of subsample size and whole sample size).
 
 ## Random forest - most popular approach
-Random forests differ in only one way from this one-way bagging: they use a modified tree learning algorithm that selects, at each candidate split in the learning process, a random subset of the features. This process is called feature bagging. The reason for doing this is the correlation of the trees in an ordinary bootstrap sample: if one or a few features are very strong predictors for the response variable (target output), these features will be selected in many of the B trees, causing them to become correlated.
+Random forests differ in only one way from this one-way bagging: they use a modified tree learning algorithm that selects, at each candidate split in the learning process, a random subset of the features. This process is called (stepwise) feature bagging. The reason for doing this is the correlation of the trees in an ordinary bootstrap sample: if one or a few features are very strong predictors for the response variable (target output), these features will be selected in many of the B trees, causing them to become correlated.
 
 It seems that two-way bagging can also avoid this strong-feature correlation.
 
