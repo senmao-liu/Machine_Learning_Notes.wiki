@@ -14,7 +14,7 @@
     * For regression problem: the error metric is mean squared error, and the optimality criterion is decreasing of **variance** after splitting.
     * For classification: (1) if we do discrete prediction and use 1 as misclassification loss, 0 as correct classification loss, then the error metric is misclassification rate. (2) if we do probabilistic prediction, and use $l_2$ loss, then it is **Gini-index**. Gini-index is better than misclassification rate, since a small change in p_hat is still sensible.
     * Deduction for Gini-index: subset has $m$ 1s and $n-m$ 0s. Prediction is $\hat{p}=m/n$. Total error is $m\times(\hat{p}-1)^2+(n-m)\times(\hat{p}-0)^2=n\hat{p}(1-\hat{p})$.
-    * If we do not use prediction rule, we can simply want to decrease the total empirical **entropy** of the dataset: total empirical entropy: $n \times p \times log(p)$ (each one we make a decision: $p$, then its entropy is $p \times log(p)$).
+    * If we do not use prediction rule, we can simply want to decrease the total empirical **entropy** of the dataset: total empirical entropy: $n \times \hat{p} \times log(\hat{p})$. We can see it is close to $n\hat{p}(1-\hat{p})$.
 1. Note that if a cut has been used for current subset's superset, then it won't be used again, since all observations in this subset has same value for this cut, making it not a valid cut any more.
 1. We can also set some termination condition:
     * **Purity**: For classification problem: the whole class has been purified, or purified enough, i.e., proportion of response 1 or 0 is higher than $c$ (say 90%). For regression problem, it is that the variance has been smaller than certain number.
