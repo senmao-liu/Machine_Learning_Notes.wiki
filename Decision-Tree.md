@@ -8,7 +8,7 @@
     * For numerical variable, a commonly used one is single shaped cut: $x > c$ ($a > x > b$ is more complicated). Then empirically there are m possible cuts based on this single numerical variable, where m is the number of distinct values in observations.
     * For ordinal variable, we seek all serial partitions, similar as $x > c$ in numerical case.
     * For multi-level categorical variable, all possible bi-partition number is very huge for even moderate level number. We can rank levels of the variable via proportion of 1s for classification problem, or mean value for regression problem, then it has been proved that we can pretend it to be an ordinal variable.
-    * It seems python sk-learn module does not support categorical variable, therefore we could do dummy coding for categorical variables. By doing so, we are actually use one-versus-rest as partition strategy.
+    * It seems python sk-learn module does not support categorical variable, therefore we could do dummy coding for categorical variables. By doing so, we are actually use one-versus-rest as partition strategy. However, this is OK, a partition with m and n levels on each side can be considered as n such one-vs-rest partitions.
 1. What is the metric for optimality of cuts?
     * **Prediction rule**: We compare the error metric for (1) terminating after this split and make prediction for this subset; (2) do not do the split, make a constant prediction on the whole subset. We compare the decrease of error for all possible cuts and find the optimal one.
     * For regression problem: the error metric is mean squared error, and the optimality criterion is decreasing of **variance** after splitting.
